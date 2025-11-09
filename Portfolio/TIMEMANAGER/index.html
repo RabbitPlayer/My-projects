@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TimeManager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1>TimeManager</h1>
+            <nav class="nav">
+                <a href="#about">О проекте</a>
+                <a href="#features">Функции</a>
+                <a href="#planner">Планировщик</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#pomodoro">Pomodoro</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+        </div>
+        <div class="hero">
+            <div class="container hero-inner">
+                <h2>Управляй временем просто</h2>
+                <p>Небольшой инструмент для планирования, расчёта продуктивности и таймер Pomodoro.</p>
+                <div class="live-clock" id="liveClock">Загрузка времени...</div>
+                <button id="getStartedBtn" class="primary">Начать</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about" class="card reveal">
+            <h3>О проекте</h3>
+            <p>Этот сайт предоставляет возможность следить за временем и не потерять его зря</p>
+        </section>
+
+        <section id="features" class="cards">
+            <div class="feature-card reveal">
+                <h4>Планировщик задач</h4>
+                <p>Добавляй задачи, ставь категорию и приоритет.</p>
+            </div>
+            <div class="feature-card reveal">
+                <h4>Калькулятор продуктивности</h4>
+                <p>Укажи часы и посмотри процент продуктивного времени с простой диаграммой.</p>
+            </div>
+            <div class="feature-card reveal">
+                <h4>Pomodoro</h4>
+                <p>Таймер для работы по методу Pomodoro</p>
+            </div>
+            <div class="feature-card reveal">
+                <h4>Советы</h4>
+                <p>Короткие рекомендации по тайм-менеджменту и ссылки на полезные книги.</p>
+            </div>
+        </section>
+
+        <section id="planner" class="card reveal">
+            <h3>Планировщик задач</h3>
+            <div class="form-row">
+                <input id="taskTitle" placeholder="Название задачи" />
+                <select id="taskCategory">
+                    <option>Работа</option><option>Учёба</option><option>Отдых</option><option>Спорт</option>
+                </select>
+                <select id="taskPriority">
+                    <option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option>
+                </select>
+                <button id="addTaskBtn">Добавить</button>
+            </div>
+            <ul id="taskList" class="task-list"></ul>
+        </section>
+
+        <section id="calculator" class="card reveal">
+            <h3>Калькулятор продуктивности</h3>
+            <div class="calc-grid">
+                <label>Работа (ч): <input type="number" id="hoursWork" min="0" value="4"></label>
+                <label>Учёба (ч): <input type="number" id="hoursStudy" min="0" value="2"></label>
+                <label>Отдых (ч): <input type="number" id="hoursRest" min="0" value="3"></label>
+                <label>Развлечения (ч): <input type="number" id="hoursFun" min="0" value="2"></label>
+                <button id="calcProductivity">Рассчитать</button>
+                <div id="calcResult"></div>
+                <div id="prodBars" class="prod-bars">
+                  <div class="bar-row">
+                    <div class="bar-label">Продуктивно</div>
+                    <div class="bar"><div id="prodBarProductive" class="bar-fill" style="width:0%"></div></div>
+                    <div id="prodPercProductive" class="bar-percent">0%</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-label">Непродуктивно</div>
+                    <div class="bar"><div id="prodBarUnproductive" class="bar-fill un" style="width:0%"></div></div>
+                    <div id="prodPercUnproductive" class="bar-percent">0%</div>
+                  </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pomodoro" class="card reveal">
+            <h3>Pomodoro таймер</h3>
+            <div class="pomodoro-controls">
+                <label>Рабочая мин: <input id="workMin" type="number" min="1" value="25"></label>
+                <label>Перерыв (мин): <input id="breakMin" type="number" min="1" value="5"></label>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-buttons">
+                <button id="startPom">Старт</button>
+                <button id="pausePom">Пауза</button>
+                <button id="resetPom">Сброс</button>
+            </div>
+        </section>
+
+        <section id="tips" class="card reveal">
+            <h3>Советы по тайм-менеджменту</h3>
+            <div class="tips-list">
+                <div class="tip">Pomodoro: 25 мин работы / 5 мин перерыв.Книга: <a href="https://ozon.kz/product/the-pomodoro-technique-the-life-changing-time-management-system-cirillo-francesco-kniga-1464052015/?__rr=1&abt_att=1&origin_referer=www.google.com" target="_blank" rel="noopener">The Pomodoro Technique — Francesco Cirillo</a></div>
+                <div class="tip">Эйзенхауэр: разделяй важное и срочное.Книга: <a href="https://www.litres.ru/book/artem-demidenko/matrica-eyzenhauera-upravlenie-prioritetami-v-zhizni-i-rab-71704891/" target="_blank" rel="noopener">Матрица Эйзенхауэра — Артем Демиденко</a></div>
+                <div class="tip">Правило 80/20: фокусируйся на важном.Книга: <a href="https://www.meloman.kz/taym-menedjement-i-lichnaya-eefektivnost/koh-r-princip-80-20-kak-rabotat-men-she-a-zarabatyvat-bol-she-dopolnennoe-izdanie.html" target="_blank" rel="noopener">The 80/20 Principle — Richard Koch</a></div>
+            </div>
+        </section>
+
+        <section id="contact" class="card reveal">
+            <h3>Связаться</h3>
+            <form id="contactForm" class="contact-form" novalidate>
+                <input id="nameField" placeholder="Имя" required />
+                <input id="emailField" placeholder="Email" type="email" required />
+                <input id="messageField" placeholder="Сообщение" required />
+                <button type="submit">Отправить</button>
+                <div id="contactMsg" class="small"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> TimeManager — простой проект</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

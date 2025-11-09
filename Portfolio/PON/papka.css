@@ -1,0 +1,247 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #181c24;
+    color: #f3f3f3;
+}
+
+nav {
+    background: #232a34;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1002;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: #f3f3f3;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 18px 0;
+    display: block;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: #ffb300;
+}
+
+header {
+    text-align: center;
+    padding: 40px 10px 20px 10px;
+    background: linear-gradient(90deg, #232a34 60%, #232a34 100%);
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.5em;
+    color: #ffb300;
+}
+
+header p {
+    margin: 0;
+    font-size: 1.2em;
+    color: #bdbdbd;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 10px;
+    padding-top: 30px;
+}
+
+h2 {
+    color: #ffb300;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.game {
+    background: #232a34;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 18px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 6px 24px rgba(255,179,0,0.15);
+}
+
+.game img {
+    width: 100%;
+    max-width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #181c24;
+}
+
+.game h3 {
+    margin: 10px 0 6px 0;
+    font-size: 1.1em;
+    color: #ffb300;
+}
+
+.game p {
+    margin: 0 0 12px 0;
+    color: #bdbdbd;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffb300;
+    color: #232a34;
+    padding: 8px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #ffb300;
+}
+
+.boxes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.box {
+    background: #232a34;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 24px 18px;
+    width: 300px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.box h3 {
+    color: #ffb300;
+    margin-bottom: 10px;
+}
+
+.box ul {
+    text-align: left;
+    margin: 10px 0 18px 0;
+    padding-left: 18px;
+    color: #bdbdbd;
+}
+
+#contacts {
+    background: #232a34;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 24px 18px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+#contacts ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+#contacts li {
+    margin-bottom: 6px;
+    color: #bdbdbd;
+}
+
+#support {
+    margin-top: 18px;
+    color: #ffb300;
+    font-weight: bold;
+}
+.nav-toggle{
+    display: none;
+}
+.nav-toggle-label {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    flex-direction: column;
+    cursor: pointer;
+    width: 30px;
+    height: 25px;
+    justify-content: space-between;
+    z-index: 1001;
+    width: 32px;
+    height: 32px;
+}
+.nav-toggle-label span {
+    display: block;
+    height: 4px;
+    background: #f3f3f3;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+.case-toggle {
+    display: none;
+}
+.case-prize {
+    display: none;
+    margin-top: 15px;
+}
+.case-toggle:checked + label + .case-prize {
+    display: block;
+}
+@media (max-width: 700px) {
+    nav ul {
+        flex-direction: column;
+        background: #232a34;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 100px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding-top: 60px;
+    }
+    nav ul li {
+        margin: 20px 0;
+    }
+    .nav-toggle:checked + .nav-toggle-label + ul {
+        transform: translateX(0);
+    }
+    .nav-toggle-label {
+        display: flex;
+    }
+    .nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+}

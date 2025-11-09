@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Записаться на урок</title>
+    <style>
+        body {
+            background: #f6f8fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h1 {
+            text-align: center;
+            color: #2d3a4b;
+            margin-bottom: 28px;
+            font-size: 1.7rem;
+            letter-spacing: 1px;
+        }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #3b4a5a;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #f9fafb;
+            font-size: 1rem;
+            transition: border 0.2s;
+        }
+        input:focus {
+            border-color: #4f8cff;
+            outline: none;
+            background: #fff;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px 0;
+            background: linear-gradient(90deg, #4f8cff 0%, #235390 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #235390 0%, #4f8cff 100%);
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 18px 8px 16px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Записаться на урок</h1>
+        <form action="#" method="post">
+            <label for="firstName">Имя</label>
+            <input type="text" id="firstName" name="firstName" required>
+
+            <label for="lastName">Фамилия</label>
+            <input type="text" id="lastName" name="lastName" required>
+
+            <label for="birthDate">Дата рождения</label>
+            <input type="date" id="birthDate" name="birthDate" required>
+
+            <label for="chessRank">Разряд в шахматах</label>
+            <input type="text" id="chessRank" name="chessRank" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</body>
+</html>
